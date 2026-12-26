@@ -20,7 +20,7 @@ class IP(Structure):
 	def __init__(self, buff=None):
 		header = struct.unpack('<BBHHHBBH4s4s', buff)
 		self.ver = header[0] >> 4
-		self.ihl = header[0] & 1
+		self.ihl = header[0] & 0xF
 		
 		self.tos = header[1]
 		self.len = header[2]
@@ -96,7 +96,7 @@ class Scanner:
 					icmp_header = ICMP(buf)
 
 					if icmp_header.type == 3 and icmp_header.code == 3:
-						if ipaddress.ip_address(ip_header.src_address) in ipaddress.IPv4Address(SUBNET):
+						if ipaddress.ip_address(ip_header.src_address) in ipaddress.IPv4Network(SUBNET):
 							if raw_buffer[len(raw_buffer) - len(MESSAGE):] == bytes(MESSAGE, "utf8"):
 								tgt = str(ip_header.src_address)
 								if tgt != self.host and tgt not in hosts_up:
