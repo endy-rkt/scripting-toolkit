@@ -9,7 +9,7 @@ A collection of cross-platform automation, networking, and security scripts — 
 The **scripting-toolkit** is organized by language, making it easy to explore or extend:
 
 * **bash/** — system and network utilities for Linux environments.
-* **python/** — automation, networking, and security tools.
+* **python/** — automation, networking, and security tools. The network tools (netcat, proxy, SSH, sniffers, scanner, ARP) follow the exercises of the book [Black Hat Python](https://nostarch.com/black-hat-python2E) by Justin Seitz and Tim Arnold.
 * **powershell/** — Windows system and Active Directory utilities.
 
 ---

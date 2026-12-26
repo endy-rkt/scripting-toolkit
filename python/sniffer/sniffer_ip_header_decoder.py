@@ -32,7 +32,7 @@ class IP(Structure):
 	def __init__(self, buff=None):
 		header = struct.unpack('<BBHHHBBH4s4s', buff)
 		self.ver = header[0] >> 4
-		self.ihl = header[0] & 1
+		self.ihl = header[0] & 0xF
 		
 		self.tos = header[1]
 		self.len = header[2]
